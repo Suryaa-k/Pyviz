@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Problems{% endblock %}
+{% block main %}<div class="wrap" style="padding-top:40px;padding-bottom:64px">
+<p class="eyebrow">Module 05</p><h1>Coding challenges</h1>
+<p class="muted prose">Original problems with tests, hints and explanations. Write a solution, run it, submit it, or visualize it.</p>
+<form class="filters" method="get"><input type="text" name="q" value="{{ q }}" placeholder="Search problems" aria-label="Search problems">
+<select name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<select name="difficulty" aria-label="Difficulty"><option value="">Any difficulty</option><option value="easy" {% if difficulty == 'easy' %}selected{% endif %}>Easy</option><option value="medium" {% if difficulty == 'medium' %}selected{% endif %}>Medium</option><option value="hard" {% if difficulty == 'hard' %}selected{% endif %}>Hard</option></select>
+<button class="btn" type="submit">Filter</button></form>
+<table class="tbl"><thead><tr><th></th><th>Title</th><th>Category</th><th>Difficulty</th></tr></thead><tbody>
+{% for p in problems %}<tr><td style="width:30px">{% if p.id in solved %}<span style="color:var(--ok)" title="Solved">✓</span>{% endif %}</td><td><a href="{{ p.get_absolute_url }}"><strong>{{ p.title }}</strong></a></td><td class="muted">{{ p.category }}</td><td><span class="badge {{ p.difficulty }}">{{ p.get_difficulty_display }}</span></td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No problems match.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

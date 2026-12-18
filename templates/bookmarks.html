@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Bookmarks{% endblock %}
+{% block main %}<div class="wrap" style="padding-top:40px;padding-bottom:64px;max-width:760px"><p class="eyebrow">Bookmarks</p><h1>Saved for later</h1>
+{% for i in items %}<a class="card" style="margin-bottom:10px" href="{{ i.url }}"><strong>{{ i.title }}</strong><div class="muted" style="font-size:.85rem">{{ i.kind }}</div></a>
+{% empty %}<p class="muted">No bookmarks yet. Use the Bookmark button on any topic or problem.</p>{% endfor %}</div>{% endblock %}

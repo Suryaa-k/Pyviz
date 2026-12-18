@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Contact{% endblock %}
+{% block main %}<div class="wrap narrow" style="padding-top:48px;padding-bottom:64px"><p class="eyebrow">Contact</p><h1>Get in touch</h1>
+<form method="post" style="max-width:520px;margin-top:20px">{% csrf_token %}
+<div class="field"><label for="n">Name</label><input id="n" name="name" type="text" required maxlength="100"></div>
+<div class="field"><label for="e">Email</label><input id="e" name="email" type="email" required></div>
+<div class="field"><label for="m">Message</label><textarea id="m" name="message" required maxlength="4000"></textarea></div>
+<button class="btn primary" type="submit">Send message</button></form></div>{% endblock %}

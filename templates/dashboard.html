@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Dashboard{% endblock %}
+{% block main %}<div class="wrap" style="padding-top:40px;padding-bottom:64px">
+<p class="eyebrow">Dashboard</p><h1>Welcome back, {{ user.username }}</h1>
+<div class="grid g4" style="margin:24px 0">
+  <div class="card"><div class="stat">{{ done }}<span class="muted" style="font-size:1rem"> / {{ total_topics }}</span></div><div class="muted">Topics completed</div><div class="bar" style="margin-top:10px"><i style="width:{{ done|pct:total_topics }}%"></i></div></div>
+  <div class="card"><div class="stat">{{ started }}</div><div class="muted">Topics started</div></div>
+  <div class="card"><div class="stat">{{ solved }}<span class="muted" style="font-size:1rem"> / {{ total_problems }}</span></div><div class="muted">Problems solved</div><div class="bar" style="margin-top:10px"><i style="width:{{ solved|pct:total_problems }}%"></i></div></div>
+  <div class="card"><div class="stat">{{ runs }}</div><div class="muted">Submissions</div></div>
+</div>
+<div class="grid g2">
+  <div><h3>Continue learning</h3>
+    {% for p in recent %}<a class="card" style="margin-bottom:8px" href="{{ p.topic.get_absolute_url }}"><strong>{{ p.topic.title }}</strong><div class="muted" style="font-size:.85rem">{{ p.topic.module.title }} · {{ p.get_status_display|default:p.status }}</div></a>
+    {% empty %}<p class="muted">Nothing yet. <a href="{% url 'module' 'python-fundamentals' %}">Start with Python Fundamentals</a>.</p>{% endfor %}</div>
+  <div><h3>Recent submissions</h3>
+    {% for s in subs %}<a class="card" style="margin-bottom:8px" href="{{ s.problem.get_absolute_url }}"><strong>{{ s.problem.title }}</strong><div class="muted" style="font-size:.85rem">{{ s.status }} · {{ s.passed }}/{{ s.total }} tests</div></a>
+    {% empty %}<p class="muted">No submissions yet. <a href="{% url 'problems' %}">Try a problem</a>.</p>{% endfor %}</div>
+</div>
+<p style="margin-top:24px"><a class="btn" href="{% url 'progress' %}">Learning progress</a> <a class="btn" href="{% url 'bookmarks' %}">Bookmarks ({{ n_bookmarks }})</a></p></div>{% endblock %}

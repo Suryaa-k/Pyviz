@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}
+{% block main %}<div class="wrap narrow" style="padding-top:48px;padding-bottom:64px">
+<p class="eyebrow">About the platform</p><h1>A developer tool for learning</h1>
+<div class="prose"><p>PyTrace is built around one idea: you understand code when you can watch it run. Instead of showing static snippets, it executes your program, records every step, and draws the state — variables, references, frames, collections and data structures.</p>
+<p><strong>Philosophy.</strong> Learn Python. Visualize execution. Master algorithms. Conceptual understanding comes before memorization.</p>
+<h3>How it works</h3>
+<p>Your code runs in a Python interpreter inside your browser (Pyodide, in a Web Worker). A tracer records one state per executed line, call and return. The same trace format drives every view, so new visualizations never need a new engine.</p>
+<h3>Who it is for</h3><ul><li>Beginners who want visual explanations of the basics</li><li>Students learning data structures</li><li>Developers preparing for coding interviews</li></ul></div>
+<a class="btn primary" href="{% url 'roadmap' %}">See the roadmap</a></div>{% endblock %}

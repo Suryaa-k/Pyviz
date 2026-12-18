@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load static %}{% block title %}Complexity Analyzer{% endblock %}
+{% block main %}<div class="wrap" style="padding-top:40px;padding-bottom:64px">
+<p class="eyebrow">Module 06</p><h1>Complexity analyzer</h1>
+<p class="muted prose">Big O describes how the work grows as the input grows. Compare the growth curves, then time your own code.</p>
+
+<h2 style="margin-top:28px">Growth rates</h2>
+<canvas class="chart" id="growth" role="img" aria-label="Growth curves of common complexity classes"></canvas>
+<div class="legend" id="growth-legend"></div>
+<table class="tbl" style="margin-top:20px"><thead><tr><th>Class</th><th>Name</th><th>Meaning</th><th>n = 10</th><th>n = 1,000</th></tr></thead><tbody id="cx-rows">
+{% for c in classes %}<tr data-c="{{ c.0 }}"><td class="mono"><strong>{{ c.0 }}</strong></td><td>{{ c.1 }}</td><td class="muted">{{ c.2 }}</td><td class="mono n10"></td><td class="mono n1k"></td></tr>{% endfor %}
+</tbody></table>
+
+<h2 style="margin-top:40px">Best, average and worst case</h2>
+<table class="tbl"><thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead><tbody>
+<tr><td><a href="{% url 'topic' 'algorithms' 'linear-search' %}">Linear search</a></td><td class="mono">O(1)</td><td class="mono">O(n)</td><td class="mono">O(n)</td><td class="mono">O(1)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'binary-search' %}">Binary search</a></td><td class="mono">O(1)</td><td class="mono">O(log n)</td><td class="mono">O(log n)</td><td class="mono">O(1)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'bubble-sort' %}">Bubble sort</a></td><td class="mono">O(n)</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(1)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'insertion-sort' %}">Insertion sort</a></td><td class="mono">O(n)</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(1)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'merge-sort' %}">Merge sort</a></td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono">O(n)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'quick-sort' %}">Quick sort</a></td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono">O(n²)</td><td class="mono">O(log n)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'fibonacci' %}">Naive Fibonacci</a></td><td class="mono">O(2ⁿ)</td><td class="mono">O(2ⁿ)</td><td class="mono">O(2ⁿ)</td><td class="mono">O(n)</td></tr>
+<tr><td><a href="{% url 'topic' 'algorithms' 'fibonacci-dp' %}">Fibonacci with memo</a></td><td class="mono">O(n)</td><td class="mono">O(n)</td><td class="mono">O(n)</td><td class="mono">O(n)</td></tr>
+</tbody></table>
+
+<h2 style="margin-top:40px">Compare two implementations</h2>
+<p class="muted prose">Each box must define <code>solve(n)</code>. The analyzer times it for growing values of n and fits a growth exponent. Timings come from your browser, so treat them as an estimate: they show the trend, not exact constants.</p>
+<div class="bench">
+  <div><label for="code-a">Implementation A</label><textarea id="code-a" spellcheck="false">def solve(n):
+    # O(n^2): compare every pair
+    count = 0
+    for i in range(n):
+        for j in range(n):
+            if i + j == n:
+                count += 1
+    return count</textarea></div>
+  <div><label for="code-b">Implementation B</label><textarea id="code-b" spellcheck="false">def solve(n):
+    # O(n): one pass
+    count = 0
+    for i in range(n + 1):
+        if 0 <= n - i < n:
+            count += 1
+    return count</textarea></div>
+</div>
+<div class="filters" style="margin-top:12px"><label for="sizes" style="margin:0;align-self:center">Sizes n:</label><input id="sizes" type="text" value="50, 100, 200, 400, 800, 1600" style="min-width:280px">
+<button class="btn primary" id="bench-run">Run comparison</button><span class="chip busy" id="rt-status">Python: loading…</span></div>
+<canvas class="chart" id="bench-chart" role="img" aria-label="Measured running time" style="height:300px"></canvas>
+<div class="legend" id="bench-legend"></div>
+<div id="bench-msg" class="muted" style="margin-top:10px"></div>
+</div>{% endblock %}
+{% block scripts %}<script src="{% static 'js/pyclient.js' %}"></script><script src="{% static 'js/complexity.js' %}"></script>{% endblock %}

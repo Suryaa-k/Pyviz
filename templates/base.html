@@ -1,0 +1,62 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PyTrace{% endblock %} · PyTrace</title>
+<meta name="description" content="{% block desc %}An interactive Python learning environment that turns code execution into visual understanding, from first lines to advanced DSA.{% endblock %}">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='none' stroke='%232563eb' stroke-width='2.5'/><text x='16' y='21' font-size='13' text-anchor='middle' font-family='monospace' font-weight='700' fill='%232563eb'>Py</text></svg>">
+<script>try{var t=localStorage.getItem('pt-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% with u=request.resolver_match.url_name %}
+<header class="nav"><div class="in">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  <a class="brand" href="{% url 'home' %}"><span class="mark">Py</span><span>PyTrace</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <a href="{% url 'module' 'python-fundamentals' %}" class="{% if u == 'module' or u == 'topic' %}on{% endif %}">Learn</a>
+    <a href="{% url 'visualizer' %}" class="{% if u == 'visualizer' %}on{% endif %}">Visualizer</a>
+    <a href="{% url 'module' 'data-structures' %}">DSA</a>
+    <a href="{% url 'problems' %}" class="{% if u == 'problems' or u == 'problem' %}on{% endif %}">Problems</a>
+    <a href="{% url 'module' 'algorithms' %}">Algorithms</a>
+    <a href="{% url 'complexity' %}" class="{% if u == 'complexity' %}on{% endif %}">Complexity</a>
+  </nav>
+  <div class="nav-right">
+    <form class="search" action="{% url 'search' %}" role="search" autocomplete="off">
+      <input type="search" name="q" id="search-input" placeholder="Search…" aria-label="Search" value="{{ request.GET.q }}">
+      <div class="suggest" id="suggest" role="listbox"></div>
+    </form>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+    {% if user.is_authenticated %}
+    <details class="user-menu"><summary class="icon-btn" style="display:grid;place-items:center" aria-label="Account">{{ user.username|first|upper }}</summary>
+      <div class="pop">
+        <a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'progress' %}">Learning progress</a>
+        <a href="{% url 'bookmarks' %}">Bookmarks</a><a href="{% url 'accounts:settings' %}">Settings</a>
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+      </div></details>
+    {% else %}
+    <a class="btn sm" href="{% url 'accounts:login' %}">Log in</a>
+    <a class="btn sm primary" href="{% url 'accounts:register' %}">Sign up</a>
+    {% endif %}
+  </div>
+</div></header>
+{% endwith %}
+{% if messages %}<ul class="messages" role="status">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block shell %}<main id="main">{% block main %}{% endblock %}</main>{% endblock %}
+{% block footer %}
+<footer class="foot"><div class="wrap">
+  <div>© PyTrace · Learn Python. Visualize execution. Master algorithms.</div>
+  <div><a href="{% url 'about' %}">About</a><a href="{% url 'roadmap' %}">Roadmap</a><a href="{% url 'docs' %}">Docs</a><a href="{% url 'contact' %}">Contact</a></div>
+</div></footer>
+{% endblock %}
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

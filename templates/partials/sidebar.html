@@ -1,0 +1,14 @@
+<aside class="sidebar" aria-label="Learning navigation">
+  {% for m in nav_modules %}
+    {% if m.topics.all %}
+    <details {% if module and module.id == m.id %}open{% endif %}>
+      <summary>{{ m.title }}</summary>
+      <div class="sub">
+        <a href="{{ m.get_absolute_url }}" class="{% if not topic and module and module.id == m.id %}on{% endif %}">Overview</a>
+        {% for t in m.topics.all %}<a href="{{ t.get_absolute_url }}" class="{% if topic and topic.id == t.id %}on{% endif %}">{{ t.title }}</a>{% endfor %}
+      </div>
+    </details>
+    {% elif m.slug == 'coding-challenges' %}<a class="flat" href="{% url 'problems' %}">{{ m.title }}</a>
+    {% else %}<a class="flat" href="{% url 'complexity' %}">{{ m.title }}</a>{% endif %}
+  {% endfor %}
+</aside>

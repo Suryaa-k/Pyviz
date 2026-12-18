@@ -1,0 +1,29 @@
+{% extends "learn_base.html" %}{% load ui %}{% block title %}{{ topic.title }}{% endblock %}{% block desc %}{{ topic.summary }}{% endblock %}
+{% block main %}
+<p class="crumbs"><a href="{{ module.get_absolute_url }}">{{ module.title }}</a>{% if topic.group %} / {{ topic.group }}{% endif %}</p>
+<div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><h1 style="margin:0">{{ topic.title }}</h1>
+  <div>{% if user.is_authenticated %}
+    <button class="btn sm" id="btn-bookmark" data-type="topic" data-slug="{{ topic.slug }}">{% if bookmarked %}★ Bookmarked{% else %}☆ Bookmark{% endif %}</button>
+    <button class="btn sm {% if status != 'completed' %}primary{% endif %}" id="btn-complete" data-slug="{{ topic.slug }}" data-done="{% if status == 'completed' %}1{% endif %}">{% if status == 'completed' %}✓ Completed{% else %}Mark complete{% endif %}</button>{% endif %}</div></div>
+<p class="muted" style="margin-top:8px">{{ topic.summary }}</p>
+
+<h2 style="margin-top:28px">Concept</h2>
+<div class="prose">{{ topic.explanation|md_lite }}</div>
+{% if topic.syntax %}<h3>Syntax</h3><pre><code>{{ topic.syntax }}</code></pre>{% endif %}
+{% if topic.has_complexity %}<h3>Complexity</h3>
+<div class="cx"><div><span>Best / fast case</span><b>{{ topic.time_best|default:"—" }}</b></div><div><span>Average</span><b>{{ topic.time_avg|default:"—" }}</b></div><div><span>Worst</span><b>{{ topic.time_worst|default:"—" }}</b></div><div><span>Space</span><b>{{ topic.space|default:"—" }}</b></div></div>{% endif %}
+
+<h2 style="margin-top:28px">Try it</h2>
+<p class="muted" style="margin-bottom:0">Edit the code, then step through it. Use the Memory and Structures tabs to see state.</p>
+{% include "partials/workspace.html" %}
+
+<h3>Expected output</h3>
+<pre><code>{{ topic.expected_output|default:"(no output)" }}</code></pre>
+{% if topic.exercise %}<div class="callout"><strong>Practice.</strong> {{ topic.exercise }}</div>{% endif %}
+
+<div class="pager">
+  {% if prev %}<a class="btn" href="{{ prev.get_absolute_url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a class="btn primary" href="{{ next.get_absolute_url }}">{{ next.title }} →</a>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}{% include "partials/ws_assets.html" %}{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Search{% endblock %}
+{% block main %}<div class="wrap" style="padding-top:40px;padding-bottom:64px;max-width:820px"><p class="eyebrow">Search</p><h1>Find anything</h1>
+<form class="filters" method="get"><input type="text" name="q" value="{{ q }}" placeholder="Concepts, data structures, algorithms, problems, Big O" aria-label="Search" style="min-width:300px">
+<select name="kind" aria-label="Category"><option value="">Everything</option><option value="concepts" {% if kind == 'concepts' %}selected{% endif %}>Python concepts</option><option value="structures" {% if kind == 'structures' %}selected{% endif %}>Data structures</option><option value="algorithms" {% if kind == 'algorithms' %}selected{% endif %}>Algorithms</option><option value="problems" {% if kind == 'problems' %}selected{% endif %}>Problems</option><option value="complexity" {% if kind == 'complexity' %}selected{% endif %}>Complexity</option></select>
+<select name="difficulty" aria-label="Difficulty"><option value="">Any difficulty</option><option value="easy" {% if difficulty == 'easy' %}selected{% endif %}>Easy</option><option value="medium" {% if difficulty == 'medium' %}selected{% endif %}>Medium</option><option value="hard" {% if difficulty == 'hard' %}selected{% endif %}>Hard</option></select>
+<button class="btn primary" type="submit">Search</button></form>
+<div id="recent" class="muted" style="margin-bottom:12px"></div>
+{% if q %}<p class="muted">{{ results|length }} result{{ results|length|pluralize }} for “{{ q }}”</p>{% endif %}
+{% for r in results %}<a class="card" style="margin-bottom:10px" href="{{ r.url }}"><div class="eyebrow">{{ r.type }} · {{ r.tag }}</div><strong>{{ r.title|highlight:q }}</strong><div class="muted" style="font-size:.9rem">{{ r.summary|highlight:q }}</div></a>
+{% empty %}{% if q %}<p>No results. Try a broader term.</p>{% endif %}{% endfor %}</div>{% endblock %}

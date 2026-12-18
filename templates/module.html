@@ -1,0 +1,10 @@
+{% extends "learn_base.html" %}{% load ui %}{% block title %}{{ module.title }}{% endblock %}
+{% block main %}
+<p class="crumbs">learn / {{ module.slug }}</p>
+<h1>{{ module.title }}</h1><p class="muted prose">{{ module.objective }}</p>
+{% if user.is_authenticated %}<div class="bar" style="max-width:420px;margin:8px 0 4px"><i style="width:{{ done|pct:total }}%"></i></div><p class="muted" style="font-size:.85rem">{{ done }} of {{ total }} completed</p>{% endif %}
+{% for g in groups %}
+  {% if g.name %}<h2 style="margin-top:32px;font-size:1.1rem">{{ g.name }}</h2>{% endif %}
+  <ul class="toc">{% for t in g.topics %}<li><span class="dot {% if t.st == 'completed' %}done{% elif t.st %}prog{% endif %}"></span><a href="{{ t.get_absolute_url }}"><strong>{{ t.title }}</strong></a> <span class="muted">— {{ t.summary }}</span></li>{% endfor %}</ul>
+{% endfor %}
+{% endblock %}

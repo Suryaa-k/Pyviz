@@ -1,0 +1,51 @@
+{% load static %}
+<div class="ws {% if full %}full{% endif %}" id="ws" data-mode="{{ ws.mode }}" data-static="{% static '' %}">
+  <div class="ws-bar" role="toolbar" aria-label="Execution controls">
+    {% if ws.mode == "problem" %}
+      <button class="btn sm" id="btn-run-tests">▶ Run Code</button>
+      <button class="btn sm primary" id="btn-submit">Submit</button>
+      <button class="btn sm" id="btn-visualize">Visualize solution</button>
+    {% else %}
+      <button class="btn sm primary" id="btn-visualize">▶ Run &amp; visualize</button>
+    {% endif %}
+    <span class="sep"></span>
+    <button class="icon-btn" id="btn-first" title="Restart" aria-label="Restart">⏮</button>
+    <button class="icon-btn" id="btn-prev" title="Previous step (←)" aria-label="Previous step">◀</button>
+    <button class="icon-btn" id="btn-play" title="Play / pause (Space)" aria-label="Play">▶</button>
+    <button class="icon-btn" id="btn-next" title="Next step (→)" aria-label="Next step">▶|</button>
+    <input type="range" id="step-range" min="0" max="0" value="0" aria-label="Step">
+    <span class="count" id="step-count">Step 0 / 0</span>
+    <select id="speed" aria-label="Playback speed">
+      <option value="2000">0.5×</option><option value="1000" selected>1×</option><option value="667">1.5×</option><option value="500">2×</option><option value="0">Manual</option>
+    </select>
+    <span class="sep"></span>
+    <button class="btn sm ghost" id="btn-reset">Reset</button>
+    <button class="btn sm ghost" id="btn-format">Format</button>
+    <button class="btn sm ghost" id="btn-copy">Copy</button>
+    <span style="margin-left:auto" class="chip busy" id="rt-status">Python: loading…</span>
+  </div>
+  <div class="ws-main" id="ws-main">
+    <section class="panel ws-editor" aria-label="Code editor"><header>Editor <span id="editor-note"></span></header>
+      <div id="editor"></div>
+    </section>
+    <div class="splitter v" id="split-v" role="separator" aria-orientation="vertical"></div>
+    <section class="panel ws-viz" aria-label="Visualization"><header>
+      <div class="tabs" id="viz-tabs"><button class="on" data-tab="memory">Memory</button><button data-tab="structs">Structures</button></div>
+      <span id="viz-note"></span></header>
+      <div class="caption" id="caption">Press <b>Run &amp; visualize</b> to trace this program.</div>
+      <div class="viz-body" id="viz-body"><div class="empty">Nothing traced yet.</div></div>
+    </section>
+  </div>
+  <div class="splitter h" id="split-h" role="separator" aria-orientation="horizontal"></div>
+  <section class="panel ws-console" aria-label="Console">
+    <div class="tabs" id="con-tabs">
+      <button class="on" data-tab="out">Output</button><button data-tab="err">Errors</button><button data-tab="in">Input</button>
+      {% if ws.mode == "problem" %}<button data-tab="tests">Test results</button>{% endif %}
+    </div>
+    <div class="body" id="con-out" aria-live="polite"></div>
+    <div class="body" id="con-err" hidden></div>
+    <div class="body" id="con-in" hidden><textarea id="stdin" placeholder="Lines for input(), one per call" aria-label="Standard input"></textarea></div>
+    {% if ws.mode == "problem" %}<div class="body tests" id="con-tests" hidden></div>{% endif %}
+  </section>
+</div>
+{{ ws|json_script:"ws-config" }}

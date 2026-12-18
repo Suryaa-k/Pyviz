@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Code Visualizer{% endblock %}
+{% block shell %}
+<main id="main">
+  <div style="display:flex;gap:12px;align-items:center;padding:10px 12px 0;flex-wrap:wrap"><strong>Code Visualizer</strong>
+    <label for="example-pick" class="muted" style="margin:0;font-weight:400">Load example:</label>
+    <select id="example-pick" style="width:auto"><option value="">— choose —</option>{% for e in examples %}<option value="{{ e.slug }}">{{ e.title }}</option>{% endfor %}</select>
+  </div>
+  {% include "partials/workspace.html" with full=True %}
+</main>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}{% include "partials/ws_assets.html" %}{% endblock %}

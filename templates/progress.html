@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load ui %}{% block title %}Learning progress{% endblock %}
+{% block main %}<div class="wrap" style="padding-top:40px;padding-bottom:64px;max-width:860px"><p class="eyebrow">Learning progress</p><h1>Your progress</h1>
+{% for r in rows %}<div class="card" style="margin:16px 0"><div style="display:flex;justify-content:space-between"><h3 style="margin:0"><a href="{{ r.module.get_absolute_url }}">{{ r.module.title }}</a></h3><span class="mono muted">{{ r.done }} / {{ r.total }}</span></div>
+<div class="bar" style="margin:10px 0"><i style="width:{{ r.done|pct:r.total }}%"></i></div>
+<details><summary class="muted" style="cursor:pointer">Topics</summary><ul class="toc">{% for t in r.topics %}<li><span class="dot {% if t.st == "completed" %}done{% elif t.st %}prog{% endif %}"></span><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></li>{% endfor %}</ul></details></div>{% endfor %}
+<h3>Solved problems</h3>{% if solved %}<p>{{ solved|join:", " }}</p>{% else %}<p class="muted">None yet.</p>{% endif %}</div>{% endblock %}
