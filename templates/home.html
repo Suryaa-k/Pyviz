@@ -3,66 +3,52 @@
 {% block main %}
 <div class="wrap">
   <section class="hero">
-    <p class="eyebrow">Python · Visualization · DSA</p>
-    <h1>Understand Code. Visualize Logic. Master Algorithms.</h1>
-    <p class="lead">An interactive Python learning environment that transforms code execution into visual understanding — from basic programming to advanced DSA.</p>
-    <a class="btn primary" href="{% url 'module' 'python-fundamentals' %}">Start Learning</a>
-    <a class="btn" href="{% url 'visualizer' %}">Explore Visualizer</a>
+    <p class="eyebrow">Learn Python by watching it run</p>
+    <h1>See your code come alive.</h1>
+    <p class="lead">Type some Python, press Run, and watch every step happen as a simple picture — with a plain-English explanation of each line. No experience needed.</p>
+    <a class="btn primary" href="{% url 'visualizer' %}" style="font-size:1.05rem;padding:12px 24px">▶ Try it now — no sign-up</a>
+    <a class="btn" href="{% url 'topic' 'python-fundamentals' 'introduction-to-python' %}" style="font-size:1.05rem;padding:12px 24px">Start from zero</a>
   </section>
 
-  <section aria-label="Live visualization preview" style="padding-bottom:64px">
+  <section aria-label="Live example" style="padding-bottom:64px">
     <div class="demo" id="demo">
       <div class="code" id="demo-code" aria-label="Example program"></div>
       <div class="state">
-        <div><h4>Variables</h4><div class="mono" id="demo-vars"></div></div>
-        <div><h4>Iteration</h4><div class="mono" id="demo-iter"></div></div>
-        <div><h4>Output</h4><pre id="demo-out" style="margin:0;min-height:56px"></pre></div>
+        <div class="say" id="demo-say" style="border:1px solid var(--line);border-radius:12px;min-height:0"></div>
+        <div><h4>The picture</h4><div id="demo-pic"></div></div>
+        <div><h4>Output</h4><pre id="demo-out" style="margin:0;min-height:48px"></pre></div>
       </div>
       <div class="ctl">
-        <button class="icon-btn" id="demo-prev" aria-label="Previous step">◀</button>
-        <button class="icon-btn" id="demo-play" aria-label="Play">▶</button>
-        <button class="icon-btn" id="demo-next" aria-label="Next step">▶|</button>
-        <span class="mono muted" id="demo-count"></span>
-        <span class="muted" style="margin-left:auto;font-size:.85rem">A real trace works like this for any Python program you write.</span>
+        <button class="btn" id="demo-prev" aria-label="Previous step">◀ Back</button>
+        <button class="btn next" id="demo-next" aria-label="Next step" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600">Next ▶</button>
+        <button class="btn" id="demo-play" aria-label="Play">⏵ Auto-play</button>
+        <span class="muted" id="demo-count" style="font-weight:600"></span>
+        <span class="muted" style="margin-left:auto;font-size:.88rem">This is a small demo. The Playground does this for any Python you write.</span>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <p class="eyebrow">Learning roadmap</p><h2>Six modules, one execution engine</h2>
-    <div class="grid g3" style="margin-top:20px">
-      {% for m in modules %}<a class="card" href="{{ m.get_absolute_url }}"><span class="num">MODULE {{ forloop.counter|stringformat:"02d" }}</span><h3>{{ m.title }}</h3><p class="muted" style="margin:0">{{ m.tagline }}</p></a>{% endfor %}
-    </div>
-  </section>
-
-  <section class="section"><div class="grid g2" style="align-items:center;gap:40px">
-    <div><p class="eyebrow">Interactive visualizer</p><h2>Step through your own code</h2>
-      <p class="muted">Write Python, press run, then move one step at a time. See the current line, every variable, the call stack, and which names point to which objects. Step backwards as easily as forwards.</p>
-      <a class="btn" href="{% url 'visualizer' %}">Open the visualizer</a></div>
-    <ul class="steps-list"><li>Variables and references drawn as names pointing at objects</li><li>Call stack frames pushed and popped on every call</li><li>Lists, dictionaries, linked lists, trees and graphs drawn automatically</li><li>Play, pause, step back, change speed</li></ul>
-  </div></section>
-
-  <section class="section"><p class="eyebrow">Data structures &amp; algorithms</p><h2>Animated from real execution states</h2>
-    <p class="muted prose">Nothing is a pre-made animation. Sorting highlights the cells that really changed, BFS shows the real queue, dynamic programming fills the real table.</p>
-    <div class="grid g4" style="margin-top:16px">
-      <a class="card" href="{% url 'topic' 'algorithms' 'bubble-sort' %}"><h3>Sorting</h3><p class="muted" style="margin:0">8 algorithms</p></a>
-      <a class="card" href="{% url 'topic' 'algorithms' 'binary-search' %}"><h3>Searching</h3><p class="muted" style="margin:0">Boundaries shown</p></a>
-      <a class="card" href="{% url 'topic' 'data-structures' 'binary-search-trees' %}"><h3>Trees &amp; graphs</h3><p class="muted" style="margin:0">Drawn as diagrams</p></a>
-      <a class="card" href="{% url 'topic' 'python-internals' 'recursion-stack' %}"><h3>Recursion</h3><p class="muted" style="margin:0">Stack frames</p></a>
+  <section class="section"><p class="eyebrow">How it works</p><h2>Three simple steps</h2>
+    <div class="how3" style="margin-top:20px">
+      <div><h3>Write or pick some code</h3><p class="muted" style="margin:0">Start with a ready-made example, or type your own.</p></div>
+      <div><h3>Press Run</h3><p class="muted" style="margin:0">Python runs in your browser. Nothing to install.</p></div>
+      <div><h3>Step through it</h3><p class="muted" style="margin:0">Press Next. Each line is explained, and the picture updates.</p></div>
     </div></section>
 
-  <section class="section"><div class="grid g2" style="gap:40px">
-    <div><p class="eyebrow">Coding challenges</p><h2>Practice, then visualize your solution</h2>
-      <p class="muted">Original problems across 16 categories with test cases, hints and explanations. Run your solution, submit it, or watch it execute.</p>
-      <a class="btn" href="{% url 'problems' %}">Browse problems</a></div>
-    <div><p class="eyebrow">Complexity analysis</p><h2>See efficiency, not just read about it</h2>
-      <p class="muted">Compare growth curves from O(1) to O(n!), and time two implementations of the same task side by side.</p>
-      <a class="btn" href="{% url 'complexity' %}">Open the analyzer</a></div>
-  </div></section>
+  <section class="section"><p class="eyebrow">Where do you want to start?</p><h2>Pick your path</h2>
+    <div class="path" style="margin-top:20px">
+      <a class="card" href="{% url 'module' 'python-fundamentals' %}"><span class="emoji">🌱</span><h3>I'm brand new</h3><p class="muted" style="margin:0">25 gentle lessons: variables, loops, lists, functions and more.</p></a>
+      <a class="card" href="{% url 'module' 'data-structures' %}"><span class="emoji">🧩</span><h3>I know the basics</h3><p class="muted" style="margin:0">Watch linked lists, trees, graphs, stacks and queues move.</p></a>
+      <a class="card" href="{% url 'problems' %}"><span class="emoji">🎯</span><h3>I'm preparing for interviews</h3><p class="muted" style="margin:0">Practice problems with tests — then watch your solution run.</p></a>
+    </div></section>
 
-  <section class="section" style="text-align:center"><h2 style="font-size:2rem">Don't Just Read Code. Understand How It Works.</h2>
-    <p class="muted">From Your First Line of Python to Advanced Algorithmic Thinking — Understand Every Step.</p>
-    <a class="btn primary" href="{% url 'accounts:register' %}">Create a free account</a></section>
+  <section class="section"><p class="eyebrow">Everything in one place</p><h2>What you can explore</h2>
+    <div class="grid g3" style="margin-top:20px">
+      {% for m in modules %}<a class="card" href="{{ m.get_absolute_url }}"><h3>{{ m.title }}</h3><p class="muted" style="margin:0">{{ m.tagline }}</p></a>{% endfor %}
+    </div></section>
+
+  <section class="section" style="text-align:center"><h2 style="font-size:2rem">Don't just read code. Watch how it works.</h2>
+    <a class="btn primary" href="{% url 'visualizer' %}" style="font-size:1.05rem;padding:12px 24px">▶ Open the Playground</a></section>
 </div>
 {{ sample|json_script:"demo-sample" }}
 {% endblock %}

@@ -20,16 +20,20 @@
   <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
   <a class="brand" href="{% url 'home' %}"><span class="mark">Py</span><span>PyTrace</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Primary">
-    <a href="{% url 'module' 'python-fundamentals' %}" class="{% if u == 'module' or u == 'topic' %}on{% endif %}">Learn</a>
-    <a href="{% url 'visualizer' %}" class="{% if u == 'visualizer' %}on{% endif %}">Visualizer</a>
-    <a href="{% url 'module' 'data-structures' %}">DSA</a>
-    <a href="{% url 'problems' %}" class="{% if u == 'problems' or u == 'problem' %}on{% endif %}">Problems</a>
-    <a href="{% url 'module' 'algorithms' %}">Algorithms</a>
-    <a href="{% url 'complexity' %}" class="{% if u == 'complexity' %}on{% endif %}">Complexity</a>
+    <a href="{% url 'module' 'python-fundamentals' %}" class="{% if u == 'module' or u == 'topic' %}on{% endif %}">Learn Python</a>
+    <a href="{% url 'visualizer' %}" class="{% if u == 'visualizer' %}on{% endif %}">Playground</a>
+    <a href="{% url 'problems' %}" class="{% if u == 'problems' or u == 'problem' %}on{% endif %}">Practice</a>
+    <details class="nav-more"><summary>More ▾</summary><div class="pop">
+      <a href="{% url 'module' 'python-internals' %}">How Python works<small>References, the call stack, copies</small></a>
+      <a href="{% url 'module' 'data-structures' %}">Data structures<small>Lists, trees, graphs, heaps…</small></a>
+      <a href="{% url 'module' 'algorithms' %}">Algorithms<small>Sorting, searching, recursion, DP…</small></a>
+      <a href="{% url 'complexity' %}">Speed &amp; Big O<small>Compare how fast code grows</small></a>
+      <a href="{% url 'roadmap' %}">Learning roadmap</a>
+    </div></details>
   </nav>
   <div class="nav-right">
     <form class="search" action="{% url 'search' %}" role="search" autocomplete="off">
-      <input type="search" name="q" id="search-input" placeholder="Search…" aria-label="Search" value="{{ request.GET.q }}">
+      <input type="search" name="q" id="search-input" placeholder="Search lessons…" aria-label="Search" value="{{ request.GET.q }}">
       <div class="suggest" id="suggest" role="listbox"></div>
     </form>
     <button class="icon-btn" id="theme-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>

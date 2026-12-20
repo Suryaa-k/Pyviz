@@ -1,9 +1,10 @@
-{% extends "base.html" %}{% block title %}Code Visualizer{% endblock %}
+{% extends "base.html" %}{% block title %}Playground{% endblock %}
 {% block shell %}
 <main id="main">
-  <div style="display:flex;gap:12px;align-items:center;padding:10px 12px 0;flex-wrap:wrap"><strong>Code Visualizer</strong>
-    <label for="example-pick" class="muted" style="margin:0;font-weight:400">Load example:</label>
-    <select id="example-pick" style="width:auto"><option value="">— choose —</option>{% for e in examples %}<option value="{{ e.slug }}">{{ e.title }}</option>{% endfor %}</select>
+  <div style="display:flex;gap:14px;align-items:center;padding:14px 18px 0;flex-wrap:wrap">
+    <div><h1 style="font-size:1.4rem;margin:0">Playground</h1><span class="muted">Type or paste any Python, press <b>Run</b>, then press <b>Next</b> to see each step explained.</span></div>
+    <label for="example-pick" class="muted" style="margin:0 0 0 auto;font-weight:400">Not sure what to try?</label>
+    <select id="example-pick" style="width:auto;min-width:220px"><option value="">Start from an example…</option>{% for e in examples %}<option value="{{ e.slug }}">{{ e.title }}</option>{% endfor %}</select>
   </div>
   {% include "partials/workspace.html" with full=True %}
 </main>

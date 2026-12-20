@@ -2,7 +2,7 @@
 {% block shell %}
 <div class="shell">
   {% include "partials/sidebar.html" %}
-  <main id="main" class="content">{% block main %}{% endblock %}</main>
+  <main id="main" class="content {% block content_class %}{% endblock %}">{% block main %}{% endblock %}</main>
 </div>
 {% endblock %}
 {% block footer %}{% endblock %}

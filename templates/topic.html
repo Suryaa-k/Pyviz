@@ -1,4 +1,5 @@
 {% extends "learn_base.html" %}{% load ui %}{% block title %}{{ topic.title }}{% endblock %}{% block desc %}{{ topic.summary }}{% endblock %}
+{% block content_class %}wide{% endblock %}
 {% block main %}
 <p class="crumbs"><a href="{{ module.get_absolute_url }}">{{ module.title }}</a>{% if topic.group %} / {{ topic.group }}{% endif %}</p>
 <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><h1 style="margin:0">{{ topic.title }}</h1>
@@ -7,19 +8,24 @@
     <button class="btn sm {% if status != 'completed' %}primary{% endif %}" id="btn-complete" data-slug="{{ topic.slug }}" data-done="{% if status == 'completed' %}1{% endif %}">{% if status == 'completed' %}✓ Completed{% else %}Mark complete{% endif %}</button>{% endif %}</div></div>
 <p class="muted" style="margin-top:8px">{{ topic.summary }}</p>
 
-<h2 style="margin-top:28px">Concept</h2>
-<div class="prose">{{ topic.explanation|md_lite }}</div>
-{% if topic.syntax %}<h3>Syntax</h3><pre><code>{{ topic.syntax }}</code></pre>{% endif %}
-{% if topic.has_complexity %}<h3>Complexity</h3>
-<div class="cx"><div><span>Best / fast case</span><b>{{ topic.time_best|default:"—" }}</b></div><div><span>Average</span><b>{{ topic.time_avg|default:"—" }}</b></div><div><span>Worst</span><b>{{ topic.time_worst|default:"—" }}</b></div><div><span>Space</span><b>{{ topic.space|default:"—" }}</b></div></div>{% endif %}
+<span class="level {% if module.slug != 'python-fundamentals' %}mid{% endif %}">{% if module.slug == 'python-fundamentals' %}Beginner friendly{% elif module.slug == 'python-internals' %}Getting deeper{% else %}Step up{% endif %}</span>
 
-<h2 style="margin-top:28px">Try it</h2>
-<p class="muted" style="margin-bottom:0">Edit the code, then step through it. Use the Memory and Structures tabs to see state.</p>
+<h2 style="margin-top:22px">The idea, in plain words</h2>
+<div class="prose">{{ topic.explanation|md_lite }}</div>
+
+<h2 style="margin-top:28px">See it happen</h2>
+<ul class="howto"><li><b>1</b> Press ▶ Run</li><li><b>2</b> Press Next ▶ to go one step at a time</li><li><b>3</b> Edit the code and run it again</li></ul>
 {% include "partials/workspace.html" %}
 
-<h3>Expected output</h3>
-<pre><code>{{ topic.expected_output|default:"(no output)" }}</code></pre>
-{% if topic.exercise %}<div class="callout"><strong>Practice.</strong> {{ topic.exercise }}</div>{% endif %}
+{% if topic.exercise %}<div class="callout"><strong>Your turn.</strong> {{ topic.exercise }}</div>{% endif %}
+
+<details style="margin:22px 0"><summary style="cursor:pointer;font-weight:600">More details (for when you want them)</summary>
+  <div style="padding-top:12px">
+  {% if topic.syntax %}<h3>Syntax cheat-sheet</h3><pre><code>{{ topic.syntax }}</code></pre>{% endif %}
+  {% if topic.has_complexity %}<h3>How fast is it?</h3>
+  <div class="cx"><div><span>Best case</span><b>{{ topic.time_best|default:"—" }}</b></div><div><span>Average</span><b>{{ topic.time_avg|default:"—" }}</b></div><div><span>Worst case</span><b>{{ topic.time_worst|default:"—" }}</b></div><div><span>Memory</span><b>{{ topic.space|default:"—" }}</b></div></div>{% endif %}
+  <h3>What the code prints</h3><pre><code>{{ topic.expected_output|default:"(nothing)" }}</code></pre>
+  </div></details>
 
 <div class="pager">
   {% if prev %}<a class="btn" href="{{ prev.get_absolute_url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}

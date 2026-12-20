@@ -192,3 +192,38 @@ class Engine(SeededTestCase):
         r = json.loads(runner.bench("def solve(n):\n    return sum(range(n))\n", json.dumps([100, 200, 400])))
         self.assertEqual(len(r["points"]), 3)
         self.assertIn("fatal", json.loads(runner.bench("x = 1\n", "[1]")))
+
+
+class Narration(SeededTestCase):
+    def test_every_step_is_explained(self):
+        import os, tempfile
+        cwd = os.getcwd()
+        os.chdir(tempfile.mkdtemp())
+        try:
+            for t in Topic.objects.all():
+                r = json.loads(tracer.run_trace(t.code, t.stdin))
+                for s in r["steps"]:
+                    self.assertTrue(s.get("say"), (t.slug, s["i"]))
+        finally:
+            os.chdir(cwd)
+
+    def say(self, code):
+        return [s["say"] for s in json.loads(tracer.run_trace(code))["steps"]]
+
+    def test_beginner_sentences(self):
+        said = self.say("a = [1]\nb = a\nb.append(2)\nx = 5\nx = x + 1\nprint(x)\n")
+        self.assertIn("Creates a new list", said[1])
+        self.assertIn("same list as `a`", said[2])
+        self.assertIn("Adds 2 to the end", said[3])
+        self.assertIn("Creates a variable `x`", said[4])
+        self.assertIn("Changes `x` from 5 to 6", said[5])
+        self.assertIn("Prints `6`", said[6])
+
+    def test_loops_conditions_and_calls(self):
+        said = " | ".join(self.say("def f(n):\n    return n\nfor i in range(2):\n    if i == 1:\n        f(i)\n"))
+        for part in ["Defines a function", "Starts the loop", "Next round of the loop", "it is False", "it is True", "calls `f`", "hands back 1", "no items left"]:
+            self.assertIn(part, said)
+
+    def test_home_is_beginner_friendly(self):
+        self.assertContains(self.client.get(reverse("home")), "See your code come alive")
+        self.assertContains(self.client.get(reverse("visualizer")), "Playground")

@@ -77,40 +77,51 @@
     if (r.ok) { cb.dataset.done = done ? "1" : ""; cb.textContent = done ? "✓ Completed" : "Mark complete"; cb.classList.toggle("primary", !done); }
   });
 
-  // landing page demo (pre-computed trace of the PRD example)
+  // landing page demo (pre-computed example, same look as the Playground)
   const demo = $("#demo");
   if (demo) {
-    const lines = ["numbers = [10, 20, 30]", "", "for number in numbers:", "    print(number)"];
-    const N = "[10, 20, 30]";
+    const lines = ["numbers = [10, 20, 30]", "total = 0", "", "for n in numbers:", "    total += n", "    print(n)"];
+    const L = [10, 20, 30];
+    const S = (did, say, vars, out) => ({ did, say, vars, out });
     const steps = [
-      { l: 1, v: { numbers: N }, it: "0 of 3", out: "" },
-      { l: 3, v: { numbers: N, number: 10 }, it: "1 of 3", out: "" },
-      { l: 4, v: { numbers: N, number: 10 }, it: "1 of 3", out: "10" },
-      { l: 3, v: { numbers: N, number: 20 }, it: "2 of 3", out: "10" },
-      { l: 4, v: { numbers: N, number: 20 }, it: "2 of 3", out: "10\n20" },
-      { l: 3, v: { numbers: N, number: 30 }, it: "3 of 3", out: "10\n20" },
-      { l: 4, v: { numbers: N, number: 30 }, it: "3 of 3", out: "10\n20\n30" },
+      S(0, "Ready! Nothing has run yet. Press <b>Next</b> and the first line will run.", {}, ""),
+      S(1, "Creates a new list <code>[10, 20, 30]</code> and gives it the name <code>numbers</code>.", { numbers: L }, ""),
+      S(2, "Creates a variable <code>total</code> and puts 0 in it.", { numbers: L, total: 0 }, ""),
+      S(4, "Starts the loop over <code>numbers</code>. The first item goes into <code>n</code>: <code>n</code> = 10.", { numbers: L, total: 0, n: 10 }, ""),
+      S(5, "Updates <code>total</code>: it was 0 and is now 10.", { numbers: L, total: 10, n: 10 }, ""),
+      S(6, "Prints <code>10</code> to the Output box.", { numbers: L, total: 10, n: 10 }, "10"),
+      S(4, "Next round of the loop: <code>n</code> = 20.", { numbers: L, total: 10, n: 20 }, "10"),
+      S(5, "Updates <code>total</code>: it was 10 and is now 30.", { numbers: L, total: 30, n: 20 }, "10"),
+      S(6, "Prints <code>20</code> to the Output box.", { numbers: L, total: 30, n: 20 }, "10\n20"),
     ];
     let i = 0, timer = null;
     const code = $("#demo-code");
     code.innerHTML = lines.map((t, k) => '<div data-l="' + (k + 1) + '"><b>' + (k + 1) + "</b>" + esc(t) + "</div>").join("");
+    function pic(v) {
+      const rows = Object.entries(v).map(([k, x]) => {
+        if (Array.isArray(x)) return '<div class="var"><span class="tag">' + k + '</span><span class="val ptr" style="--h:210"><span class="dot" style="--h:210"></span></span><i>points to a list</i></div>';
+        return '<div class="var"><span class="tag">' + k + '</span><span class="val t-int">' + x + "</span><i>number</i></div>";
+      }).join("");
+      const list = v.numbers ? '<div class="obj" style="--h:210;margin-top:10px;display:inline-block"><div class="obj-title"><span>List</span><span class="names">numbers</span></div><div class="cells">' + L.map((x, k) => '<div class="cellwrap"><div class="cell"><i>' + k + "</i><b>" + x + "</b></div></div>").join("") + "</div></div>" : "";
+      return '<div class="frame" style="margin:0"><div class="frame-title"><span>Main program</span></div>' + (rows || '<div class="empty-frame">no variables yet</div>') + "</div>" + list;
+    }
     function draw() {
       const s = steps[i];
-      code.querySelectorAll("div").forEach((d) => d.classList.toggle("cur", +d.dataset.l === s.l));
-      $("#demo-vars").innerHTML = Object.entries(s.v).map(([k, v]) => esc(k) + " = " + esc(v)).join("<br>");
-      $("#demo-iter").textContent = s.it;
+      code.querySelectorAll("div").forEach((d) => d.classList.toggle("cur", +d.dataset.l === s.did));
+      $("#demo-say").innerHTML = '<div class="say-head"><span class="pill">' + (i ? "Step " + i + " of " + (steps.length - 1) : "Start") + "</span></div>" + '<p class="say-text" style="font-size:1rem">' + s.say + "</p>";
+      $("#demo-pic").innerHTML = pic(s.vars);
       $("#demo-out").textContent = s.out;
-      $("#demo-count").textContent = "Step " + (i + 1) + " / " + steps.length;
+      $("#demo-count").textContent = i ? "Step " + i + " / " + (steps.length - 1) : "Start";
     }
     const go = (d) => { i = Math.max(0, Math.min(steps.length - 1, i + d)); draw(); };
-    const stop = () => { clearInterval(timer); timer = null; $("#demo-play").textContent = "▶"; };
+    const stop = () => { clearInterval(timer); timer = null; $("#demo-play").textContent = "⏵ Auto-play"; };
     $("#demo-next").onclick = () => { stop(); go(1); };
     $("#demo-prev").onclick = () => { stop(); go(-1); };
     $("#demo-play").onclick = () => {
       if (timer) return stop();
       if (i === steps.length - 1) i = 0;
-      $("#demo-play").textContent = "❚❚"; draw();
-      timer = setInterval(() => { if (i >= steps.length - 1) return stop(); go(1); }, 1100);
+      $("#demo-play").textContent = "⏸ Pause"; draw();
+      timer = setInterval(() => { if (i >= steps.length - 1) return stop(); go(1); }, 1600);
     };
     draw();
   }

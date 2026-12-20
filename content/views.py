@@ -116,7 +116,8 @@ def topic_detail(request, module_slug, slug):
         p.save()  # touch last_accessed
         status = p.status
         bookmarked = Bookmark.objects.filter(user=request.user, resource_type="topic", resource_id=topic.id).exists()
-    ws = {"mode": "topic", "code": topic.code, "stdin": topic.stdin, "title": topic.title}
+    ws = {"mode": "topic", "code": topic.code, "stdin": topic.stdin, "title": topic.title,
+          "bars": topic.group in ("Sorting", "Searching")}
     return render(request, "topic.html", {
         "topic": topic, "module": topic.module, "prev": siblings[i - 1] if i else None,
         "next": siblings[i + 1] if i + 1 < len(siblings) else None,
